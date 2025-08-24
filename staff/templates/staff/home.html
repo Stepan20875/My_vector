@@ -1,0 +1,25 @@
+{% extends "staff/base.html" %}
+{% block content %}
+    <h1>Latest Employees</h1>
+    <p>Total employees: {{ total_employees }}</p>
+
+    <div class="row">
+    {% for employee in employees %}
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                {% if employee.images.all %}
+                    <img src="{{ employee.images.first.image.url }}" class="card-img-top" alt="...">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ employee.first_name }} {{ employee.last_name }}</h5>
+                    <ul>
+                        {% for skill in employee.skills.all %}
+                            <li>{{ skill.name }}: {{ employee.employeeskill_set.get(skill=skill).level }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+{% endblock %}
